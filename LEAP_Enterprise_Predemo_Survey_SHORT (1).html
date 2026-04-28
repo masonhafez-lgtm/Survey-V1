@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEAP Enterprise — Before your demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:        #1E365E;
+    --navy-dark:   #162B4D;
+    --navy-mid:    #2E4E7E;
+    --orange:      #F69139;
+    --orange-lt:   #FDAA67;
+    --text:        #444444;
+    --text-mid:    #6B6B6B;
+    --text-muted:  #AAB0B8;
+    --bg:          #F3F3F3;
+    --card:        #FFFFFF;
+    --border:      #D8D8D8;
+    --border-focus:#F69139;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Open Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 820px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    color: #fff;
+    margin: 0 -20px 32px;
+    padding: 40px 44px 44px;
+    border-bottom: 4px solid var(--orange);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--orange-lt);
+    margin-bottom: 16px;
+  }
+  .hero-eyebrow .pip { width: 5px; height: 5px; background: var(--orange); border-radius: 50%; }
+  .hero h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 12px; }
+  .hero h1 span { color: var(--orange-lt); }
+  .hero .sub { font-size: 14px; color: #C7D0DE; max-width: 560px; line-height: 1.6; }
+  .hero-meta { display: flex; gap: 32px; margin-top: 24px; }
+  .hero-meta div { font-size: 12px; color: #AEBACC; }
+  .hero-meta strong { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #fff; margin-bottom: 2px; font-weight: 700; }
+
+  /* ── FIRM CARD ── */
+  .firm-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 24px;
+  }
+  .fc-field { display: flex; flex-direction: column; }
+  .fc-field label { font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 5px; }
+  .fc-field input {
+    border: 0; border-bottom: 1px solid var(--border);
+    padding: 4px 0 7px; font-family: inherit; font-size: 13.5px;
+    color: var(--text); background: transparent; outline: 0;
+    transition: border-color 0.15s;
+  }
+  .fc-field input:focus { border-color: var(--orange); }
+
+  /* ── PROGRESS ── */
+  .progress-bar {
+    height: 3px; background: var(--border);
+    border-radius: 2px; margin-bottom: 32px; overflow: hidden;
+  }
+  .progress-fill { height: 100%; background: var(--orange); border-radius: 2px; transition: width 0.4s ease; width: 0%; }
+
+  /* ── SECTION ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .sec-label {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 6px;
+  }
+  .sec-num {
+    background: var(--orange); color: #fff;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    padding: 3px 8px; border-radius: 10px; text-transform: uppercase;
+  }
+  .sec-progress { font-size: 11px; color: var(--text-muted); }
+  .sec-title { font-size: 22px; font-weight: 600; color: var(--navy); letter-spacing: -0.4px; margin-bottom: 6px; line-height: 1.2; }
+  .sec-desc { font-size: 13.5px; color: var(--text-mid); margin-bottom: 24px; line-height: 1.6; max-width: 560px; }
+
+  /* ── QUESTION BLOCK ── */
+  .q { margin-bottom: 18px; }
+  .q-label {
+    font-size: 13.5px; font-weight: 600; color: var(--text);
+    margin-bottom: 10px; line-height: 1.45;
+  }
+  .q-hint { font-size: 12px; color: var(--text-mid); font-weight: 400; margin-top: 3px; line-height: 1.5; display: block; }
+
+  /* ── BIG OPENER ── */
+  .opener-textarea {
+    width: 100%;
+    font-family: inherit; font-size: 15px; color: var(--navy);
+    padding: 16px 18px; border: 2px solid var(--border);
+    border-radius: 8px; background: var(--card); outline: 0;
+    resize: vertical; min-height: 100px; line-height: 1.6;
+    transition: border-color 0.15s;
+    font-weight: 400;
+  }
+  .opener-textarea:focus { border-color: var(--orange); }
+  .opener-textarea::placeholder { color: var(--text-muted); font-style: italic; font-size: 14px; }
+
+  /* ── OPTIONS (pill) ── */
+  .opts { display: flex; flex-wrap: wrap; gap: 7px; }
+  .opt {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 14px; border: 1.5px solid var(--border);
+    border-radius: 20px; background: var(--card); cursor: pointer;
+    font-size: 12.5px; color: var(--text);
+    transition: all 0.12s; user-select: none;
+  }
+  .opt:hover { border-color: var(--navy-mid); background: #F8F9FA; }
+  .opt input { margin: 0; accent-color: var(--orange); }
+  .opt.checked { background: #FFF3E8; border-color: var(--orange); color: var(--navy); font-weight: 700; }
+
+  /* ── TEXT INPUTS ── */
+  .short-input, .med-input {
+    width: 100%; font-family: inherit; font-size: 13px;
+    color: var(--text); padding: 10px 13px;
+    border: 1.5px solid var(--border); border-radius: 7px;
+    background: var(--card); outline: 0; transition: border-color 0.15s;
+  }
+  .short-input:focus, .med-input:focus { border-color: var(--orange); }
+  .med-input { min-height: 72px; resize: vertical; line-height: 1.55; }
+
+  /* ── INLINE REVEAL ── */
+  .reveal { display: none; margin-top: 10px; }
+  .reveal.show { display: block; }
+
+  /* ── TWO COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+
+  /* ── PRIORITY GRID ── */
+  .pri-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .pri-opt {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border: 1.5px solid var(--border);
+    border-radius: 7px; cursor: pointer; font-size: 12.5px;
+    transition: all 0.12s; background: var(--card); user-select: none;
+  }
+  .pri-opt:hover { border-color: var(--navy-mid); }
+  .pri-opt.checked { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .pri-opt.checked .pri-icon { background: var(--orange); color: #fff; }
+  .pri-opt input { display: none; }
+  .pri-icon {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--bg); color: var(--text-muted);
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.12s;
+  }
+
+  /* ── ATTENDEES ── */
+  .attendee-row {
+    display: grid; grid-template-columns: 1fr 1fr 140px auto;
+    gap: 8px; margin-bottom: 8px; align-items: center;
+  }
+  .attendee-row .short-input { margin: 0; }
+  .remove-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-muted); font-size: 20px; line-height: 1;
+    padding: 4px 6px; transition: color 0.12s;
+  }
+  .remove-btn:hover { color: #C02E21; }
+  .add-row-btn {
+    width: 100%; margin-top: 6px; background: none;
+    border: 1.5px dashed var(--border); border-radius: 7px;
+    padding: 8px 14px; font-family: inherit; font-size: 12.5px;
+    color: var(--text-mid); cursor: pointer; transition: all 0.12s;
+  }
+  .add-row-btn:hover { border-color: var(--navy-mid); color: var(--navy); }
+
+  /* ── STAFF TOTAL ── */
+  .total-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 12px; padding: 10px 14px;
+    background: var(--bg); border-radius: 7px;
+    border: 1px solid var(--border);
+  }
+  .total-label { font-size: 11.5px; font-weight: 700; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.08em; }
+  .total-value { font-size: 20px; font-weight: 700; color: var(--navy); }
+
+  /* ── SCALE TABLE ── */
+  .scale-wrap { overflow-x: auto; }
+  .scale-table { width: 100%; font-size: 12.5px; min-width: 480px; }
+  .scale-head {
+    display: grid; grid-template-columns: 1fr repeat(5,44px) 36px;
+    font-size: 10px; color: var(--text-muted); text-transform: uppercase;
+    letter-spacing: 0.08em; font-weight: 700; margin-bottom: 4px; padding: 0 4px;
+  }
+  .scale-head span { text-align: center; }
+  .scale-head .lc { text-align: left; }
+  .scale-row {
+    display: grid; grid-template-columns: 1fr repeat(5,44px) 36px;
+    align-items: center; padding: 9px 4px;
+    border-bottom: 1px solid #F0F1F3;
+  }
+  .scale-row:last-child { border-bottom: 0; }
+  .scale-row .item { font-size: 13px; }
+  .scale-row label { display: flex; justify-content: center; cursor: pointer; }
+  .scale-row input[type="radio"] { width: 16px; height: 16px; accent-color: var(--orange); cursor: pointer; }
+
+  /* ── NAV BUTTONS ── */
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; }
+  .nav-back {
+    background: none; border: 1.5px solid var(--border);
+    border-radius: 7px; padding: 11px 22px;
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    color: var(--text-mid); cursor: pointer; transition: all 0.12s;
+  }
+  .nav-back:hover { border-color: var(--navy-mid); color: var(--navy); }
+  .nav-next {
+    background: var(--orange); color: #fff; border: 0;
+    border-radius: 7px; padding: 12px 28px;
+    font-family: inherit; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.04em; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(246,145,57,0.35);
+    transition: all 0.12s;
+  }
+  .nav-next:hover { background: #E07D28; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(246,145,57,0.4); }
+  .nav-next:active { transform: translateY(0); }
+
+  /* ── SUBMIT ── */
+  .submit-btn {
+    width: 100%; background: var(--navy); color: #fff; border: 0;
+    border-radius: 8px; padding: 16px 28px;
+    font-family: inherit; font-size: 14px; font-weight: 700;
+    letter-spacing: 0.05em; cursor: pointer;
+    box-shadow: 0 4px 18px rgba(30,54,94,0.25);
+    transition: all 0.15s; margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--navy-dark); transform: translateY(-1px); }
+
+  /* ── THANK YOU ── */
+  .thankyou { display: none; text-align: center; padding: 60px 20px; }
+  .thankyou.show { display: block; }
+  .ty-icon {
+    width: 64px; height: 64px; background: var(--orange);
+    border-radius: 50%; margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ty-icon svg { width: 30px; height: 30px; stroke: #fff; }
+  .thankyou h2 { font-size: 24px; font-weight: 600; color: var(--navy); letter-spacing: -0.4px; margin-bottom: 10px; }
+  .thankyou p { font-size: 14px; color: var(--text-mid); max-width: 420px; margin: 0 auto 28px; line-height: 1.65; }
+  .ty-list { text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; max-width: 420px; margin: 0 auto; }
+  .ty-list li { font-size: 13px; color: var(--text-mid); padding: 6px 0; border-bottom: 1px solid #F0F1F3; display: flex; align-items: flex-start; gap: 10px; list-style: none; }
+  .ty-list li:last-child { border-bottom: 0; }
+  .ty-list .dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+
+  /* ── PDF ── */
+  .pdf-fab {
+    position: fixed; right: 24px; bottom: 24px;
+    background: var(--navy); color: #fff; border: 0;
+    border-radius: 28px; padding: 13px 20px 13px 16px;
+    font-family: inherit; font-size: 12.5px; font-weight: 700;
+    letter-spacing: 0.04em; box-shadow: 0 6px 20px rgba(30,54,94,0.3);
+    cursor: pointer; display: flex; align-items: center; gap: 8px;
+    z-index: 1000; transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .pdf-fab:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(30,54,94,0.4); }
+  .pdf-fab svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .pdf-fab .sub { font-size: 9.5px; font-weight: 500; opacity: 0.7; display: block; }
+  .pdf-fab .stack { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: #FFF3E8; border-left: 3px solid var(--orange);
+    border-radius: 0 7px 7px 0; padding: 12px 16px;
+    font-size: 13px; color: var(--navy); margin-bottom: 18px; line-height: 1.5;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff !important; }
+    .page { max-width: 100% !important; padding: 0 !important; }
+    .hero { margin: 0 0 20px !important; }
+    .section { display: block !important; }
+    .nav, .pdf-fab, .progress-bar { display: none !important; }
+    .q { margin-bottom: 14px; }
+    textarea { display: none !important; }
+    .print-ta { display: block !important; font-family: inherit; font-size: 12px; color: var(--navy); padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: #FAFBFC; min-height: 44px; line-height: 1.5; white-space: pre-wrap; }
+    .print-ta.empty { color: var(--text-muted) !important; font-style: italic; }
+    .thankyou { display: none !important; }
+    .submit-btn { display: none !important; }
+  }
+
+  @media (max-width: 620px) {
+    .two-col, .pri-grid { grid-template-columns: 1fr; }
+    .hero { padding: 28px 24px 32px; }
+    .hero h1 { font-size: 22px; }
+    .firm-card { grid-template-columns: 1fr; }
+    .attendee-row { grid-template-columns: 1fr 1fr; }
+    .attendee-row .short-input:nth-child(3) { grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow"><span class="pip"></span>LEAP Enterprise</div>
+  <h1>Before your demo — <span>3 minutes, that's all we need</span></h1>
+  <p class="sub">10 questions. Mostly tick-boxes. Helps us skip the generic tour and show you exactly what matters for your firm.</p>
+  <div class="hero-meta">
+    <div><strong>Time</strong>~3 min</div>
+    <div><strong>Format</strong>Mostly tick-box</div>
+    <div><strong>Used for</strong>Tailoring your demo</div>
+  </div>
+</div>
+
+<!-- PRE-FILL BANNER — shown only when data param present -->
+<div id="prefill-banner" style="display:none; background:#EAF7E6; border:1px solid #B8E5B0; border-radius:8px; padding:14px 18px; margin-bottom:20px; font-size:13px; color:#1A5C10; line-height:1.6;">
+  <strong style="display:block; margin-bottom:4px;">✓ We've done some of the homework for you.</strong>
+  We've pre-filled this survey based on our research and our conversation with you. Please review each section — confirm what's right, correct anything that's wrong, and fill in the few things we couldn't find. It should take about 2–3 minutes.
+</div>
+
+<!-- FIRM CARD -->
+<div class="firm-card">
+  <div class="fc-field"><label>Firm name</label><input type="text" placeholder="e.g. Smith & Partners"></div>
+  <div class="fc-field"><label>Completed by</label><input type="text" placeholder="Your name & role"></div>
+  <div class="fc-field"><label>Date</label><input type="text" placeholder="DD / MM / YYYY"></div>
+  <div class="fc-field"><label>Demo booked for</label><input type="text" placeholder="DD / MM / YYYY"></div>
+</div>
+
+<!-- REP SETUP SCREEN — never seen by prospect -->
+<div id="rep-setup" style="display:none;">
+  <div style="background:var(--navy); color:#fff; margin:0 -20px 28px; padding:28px 36px 32px; border-bottom:4px solid var(--orange);">
+    <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange-lt); margin-bottom:10px;">⚙ REP SETUP — not seen by prospect</div>
+    <div style="font-size:20px; font-weight:600; letter-spacing:-0.3px;">Configure this survey before sending</div>
+    <div style="font-size:13px; color:#C7D0DE; margin-top:6px;">Select the journey type and optionally pre-fill firm details. Then copy the link and send it to your contact.</div>
+  </div>
+
+  <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:24px 28px; margin-bottom:20px;">
+    <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px;">1. How did you connect with this firm?</div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+
+      <label style="display:flex; align-items:flex-start; gap:12px; padding:14px 16px; border:1.5px solid var(--border); border-radius:8px; cursor:pointer; transition:all 0.12s;" class="setup-opt" id="so-outbound">
+        <input type="radio" name="setup-journey" value="outbound" style="margin-top:3px; accent-color:var(--orange);">
+        <span>
+          <strong style="display:block; font-size:13.5px; color:var(--navy); margin-bottom:2px;">Outbound — we called / emailed them</strong>
+          <span style="font-size:12px; color:var(--text-mid);">They didn't come to us. We convinced them to take the meeting. Opens on "what's working" not "what's broken."</span>
+        </span>
+      </label>
+
+      <label style="display:flex; align-items:flex-start; gap:12px; padding:14px 16px; border:1.5px solid var(--border); border-radius:8px; cursor:pointer; transition:all 0.12s;" class="setup-opt" id="so-inbound">
+        <input type="radio" name="setup-journey" value="inbound" style="margin-top:3px; accent-color:var(--orange);">
+        <span>
+          <strong style="display:block; font-size:13.5px; color:var(--navy); margin-bottom:2px;">Inbound — they came to us</strong>
+          <span style="font-size:12px; color:var(--text-mid);">They enquired, submitted a form, or came through the website. Opens on "what would make this worthwhile."</span>
+        </span>
+      </label>
+
+      <label style="display:flex; align-items:flex-start; gap:12px; padding:14px 16px; border:1.5px solid var(--border); border-radius:8px; cursor:pointer; transition:all 0.12s;" class="setup-opt" id="so-referral">
+        <input type="radio" name="setup-journey" value="referral" style="margin-top:3px; accent-color:var(--orange);">
+        <span>
+          <strong style="display:block; font-size:13.5px; color:var(--navy); margin-bottom:2px;">Referral — a partner or contact sent them</strong>
+          <span style="font-size:12px; color:var(--text-mid);">Someone vouched for LEAP to them. Opens on "what did they tell you" to capture and manage expectations.</span>
+        </span>
+      </label>
+
+      <label style="display:flex; align-items:flex-start; gap:12px; padding:14px 16px; border:1.5px solid var(--border); border-radius:8px; cursor:pointer; transition:all 0.12s;" class="setup-opt" id="so-upgrade">
+        <input type="radio" name="setup-journey" value="upgrade" style="margin-top:3px; accent-color:var(--orange);">
+        <span>
+          <strong style="display:block; font-size:13.5px; color:var(--navy); margin-bottom:2px;">Upgrade — existing LEAP client moving to Enterprise</strong>
+          <span style="font-size:12px; color:var(--text-mid);">Already a client. Opens on "what's driving the move" and skips questions they can already answer.</span>
+        </span>
+      </label>
+
+    </div>
+  </div>
+
+  <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:24px 28px; margin-bottom:24px;">
+    <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px;">2. Pre-fill firm details (optional)</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div style="display:flex; flex-direction:column; gap:5px;">
+        <label style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">Firm name</label>
+        <input id="setup-firm" class="short-input" placeholder="e.g. Smith & Partners">
+      </div>
+      <div style="display:flex; flex-direction:column; gap:5px;">
+        <label style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">Demo date</label>
+        <input id="setup-date" class="short-input" placeholder="DD / MM / YYYY">
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 24px; margin-bottom:8px;">
+    <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:12px;">3. Your survey link</div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <input id="setup-url" class="short-input" readonly style="flex:1; font-size:12px; color:var(--text-mid); background:#F8F9FA; cursor:text;" placeholder="Select a journey type above to generate link…">
+      <button onclick="copySetupURL()" id="copy-btn" style="background:var(--orange); color:#fff; border:0; border-radius:7px; padding:11px 20px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; transition:all 0.12s;">Copy link</button>
+    </div>
+    <div style="font-size:11.5px; color:var(--text-mid); margin-top:8px;">Send this link to your contact. They'll land straight into the right version — no routing question, no setup screen.</div>
+  </div>
+
+  <button onclick="previewSurvey()" style="width:100%; margin-top:12px; background:var(--navy); color:#fff; border:0; border-radius:8px; padding:13px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; transition:all 0.12s;">Preview this survey as the prospect would see it →</button>
+</div>
+
+<!-- PROGRESS (hidden until survey starts) -->
+<div class="progress-bar" id="prog-wrap" style="display:none;"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- ════════════════════════════════════════
+     SECTION 1 — YOUR SITUATION (I + P)
+     IMPACTED: Information, Problems
+════════════════════════════════════════ -->
+<div class="section" id="sec-1">
+  <div class="sec-label">
+    <span class="sec-num" id="s1-num">1 of 4</span>
+    <span class="sec-progress" id="s1-prog">Your current situation</span>
+  </div>
+  <h2 class="sec-title" id="s1-title"></h2>
+  <p class="sec-desc" id="s1-desc"></p>
+
+  <!-- OUTBOUND — rep already spoke to them -->
+  <div class="journey-block" id="jb1-outbound">
+    <div class="q">
+      <div class="q-label">We covered a lot in our conversation — just confirming where you're at. <span class="q-hint">Correct anything we got wrong.</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="happy"> Open to looking, but not desperate — system works well enough</label>
+        <label class="opt"><input type="radio" name="happy"> There are real frustrations — this conversation came at the right time</label>
+        <label class="opt"><input type="radio" name="happy"> Actively looking — the current system isn't cutting it</label>
+        <label class="opt"><input type="radio" name="happy"> We need to move — staying put isn't an option</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- INBOUND — they raised their hand -->
+  <div class="journey-block" id="jb1-inbound">
+    <div class="q">
+      <div class="q-label">What specifically made you reach out now rather than six months ago?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="trigger"> Contract is up for renewal — good time to review properly</label>
+        <label class="opt"><input type="radio" name="trigger"> System had a specific failure or incident recently</label>
+        <label class="opt"><input type="radio" name="trigger"> Vendor announced end-of-life, price increase or reduced support</label>
+        <label class="opt"><input type="radio" name="trigger"> We've grown and the system isn't keeping up</label>
+        <label class="opt"><input type="radio" name="trigger"> New leadership or partner change has driven the review</label>
+        <label class="opt"><input type="radio" name="trigger"> Finance or operations reached a breaking point</label>
+        <label class="opt"><input type="radio" name="trigger"> We've been meaning to do this — something finally pushed us</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACQUIRED/MIGRATING — on SoftDocs, PracticeEvolve, Infinity, LawBase -->
+  <div class="journey-block" id="jb1-referral">
+    <div class="q">
+      <div class="q-label">How does your firm feel about this migration offer overall?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="acq-feel"> Open to it — we can see the potential benefits</label>
+        <label class="opt"><input type="radio" name="acq-feel"> Cautious — we'd need a compelling reason to move</label>
+        <label class="opt"><input type="radio" name="acq-feel"> Reluctant — we're happy with what we have and this feels disruptive</label>
+        <label class="opt"><input type="radio" name="acq-feel"> Mixed — some people are keen, others aren't</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPGRADE — already on LEAP -->
+  <div class="journey-block" id="jb1-upgrade">
+    <div class="q">
+      <div class="q-label">What's changed that's made Enterprise worth looking at now?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="upg-reason"> Grown past what our current tier handles — more offices, people, complexity</label>
+        <label class="opt"><input type="radio" name="upg-reason"> Need the integrated GL — external accounting is becoming unworkable</label>
+        <label class="opt"><input type="radio" name="upg-reason"> Need multi-entity or consolidated reporting</label>
+        <label class="opt"><input type="radio" name="upg-reason"> New leadership has raised the bar on what we expect from our systems</label>
+        <label class="opt"><input type="radio" name="upg-reason"> Want the Enterprise AI and automation features</label>
+        <label class="opt"><input type="radio" name="upg-reason"> Want to consolidate tools and reduce double-handling</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARED: pain picker (all journeys) -->
+  <div class="q" style="margin-top:16px;">
+    <div class="q-label">Which of these are current pain points? <span class="q-hint">Tick everything that applies — this directly shapes your demo.</span></div>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="pain"> Month-end close takes too long or is too manual</label>
+      <label class="opt"><input type="checkbox" name="pain"> Partners can't see their own WIP without going through finance</label>
+      <label class="opt"><input type="checkbox" name="pain"> GL and PMS don't talk — reconciliation is manual</label>
+      <label class="opt"><input type="checkbox" name="pain"> Trust accounting compliance is stressful or error-prone</label>
+      <label class="opt"><input type="checkbox" name="pain"> Document automation is outdated or non-existent</label>
+      <label class="opt"><input type="checkbox" name="pain"> Reporting is weak — can't get the numbers we need</label>
+      <label class="opt"><input type="checkbox" name="pain"> System is slow, unreliable or has downtime</label>
+      <label class="opt"><input type="checkbox" name="pain"> We've outgrown it — multi-office or multi-entity is breaking down</label>
+    </div>
+  </div>
+
+  <div class="nav">
+    <span></span>
+    <button class="nav-next" onclick="goTo(2)">Next →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SECTION 2 — THE NUMBERS (M + I)
+     IMPACTED: Metrics/Money, Information
+════════════════════════════════════════ -->
+<div class="section" id="sec-2">
+  <div class="sec-label">
+    <span class="sec-num">2 of 4</span>
+    <span class="sec-progress">Quick numbers</span>
+  </div>
+  <h2 class="sec-title">A few numbers</h2>
+  <p class="sec-desc">Helps us quantify the ROI story — and pitch the demo at the right scale.</p>
+
+  <div class="q">
+    <div class="q-label">Total headcount</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="size"> Under 20</label>
+      <label class="opt"><input type="radio" name="size"> 20–49</label>
+      <label class="opt"><input type="radio" name="size"> 50–99</label>
+      <label class="opt"><input type="radio" name="size"> 100–199</label>
+      <label class="opt"><input type="radio" name="size"> 200–499</label>
+      <label class="opt"><input type="radio" name="size"> 500+</label>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Current practice management system</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="pms"> Affinity</label>
+      <label class="opt"><input type="radio" name="pms"> Open Practice</label>
+      <label class="opt"><input type="radio" name="pms"> PracticeEvolve</label>
+      <label class="opt"><input type="radio" name="pms"> Actionstep</label>
+      <label class="opt"><input type="radio" name="pms"> LawMaster</label>
+      <label class="opt"><input type="radio" name="pms"> Elite / 3E</label>
+      <label class="opt"><input type="radio" name="pms"> Aderant</label>
+      <label class="opt"><input type="radio" name="pms" id="pms-other"> Other</label>
+    </div>
+    <div class="reveal" id="pms-other-box">
+      <input class="short-input" placeholder="Please specify…" style="max-width:280px; margin-top:8px;">
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">How long does your month-end financial close typically take? <span class="q-hint">Helps us show you what changes with LEAP.</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="monthend"> 1–2 days</label>
+      <label class="opt"><input type="radio" name="monthend"> 3–5 days</label>
+      <label class="opt"><input type="radio" name="monthend"> 1–2 weeks</label>
+      <label class="opt"><input type="radio" name="monthend"> More than 2 weeks</label>
+      <label class="opt"><input type="radio" name="monthend"> No defined close process</label>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">How confident are you that all billable time is being captured and invoiced?</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="billing-conf"> Very confident — strong time capture across the firm</label>
+      <label class="opt"><input type="radio" name="billing-conf"> Reasonably confident — occasional leakage</label>
+      <label class="opt"><input type="radio" name="billing-conf"> Not very confident — we know we're losing billable time</label>
+      <label class="opt"><input type="radio" name="billing-conf"> It's a real problem — significant write-offs</label>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="nav-back" onclick="goTo(1)">← Back</button>
+    <button class="nav-next" onclick="goTo(3)">Next →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SECTION 3 — PEOPLE + PROCESS (A/C/T/E/D)
+     IMPACTED: Authority, Champion, Timing,
+               Economic Buyer, Decision Process
+════════════════════════════════════════ -->
+<div class="section" id="sec-3">
+  <div class="sec-label">
+    <span class="sec-num">3 of 4</span>
+    <span class="sec-progress">The people and the process</span>
+  </div>
+  <h2 class="sec-title">Who's involved and how decisions get made</h2>
+  <p class="sec-desc">Helps us make sure the right people are in the room and we plan next steps properly.</p>
+
+  <!-- CHAMPION + AUTHORITY merged -->
+  <div class="q">
+    <div class="q-label">What's your role in this evaluation? <span class="q-hint">Pick the closest match.</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="role-champion"> I'm the Managing Partner — and I'm leading this decision</label>
+      <label class="opt"><input type="radio" name="role-champion"> I'm the Practice Manager or COO — driving it, MP signs off</label>
+      <label class="opt"><input type="radio" name="role-champion"> I'm the Finance Manager or CFO — driving it, MP signs off</label>
+      <label class="opt"><input type="radio" name="role-champion"> I'm involved and influential — but someone more senior makes the final call</label>
+      <label class="opt"><input type="radio" name="role-champion" id="rc-behalf-s"> I'm completing this on behalf of someone else</label>
+    </div>
+  </div>
+
+  <!-- AUTHORITY: sign-off -->
+  <div class="q">
+    <div class="q-label">Who has final sign-off on a purchase like this?</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="authority"> Managing Partner alone</label>
+      <label class="opt"><input type="radio" name="authority"> Managing Partner + Finance sign-off</label>
+      <label class="opt"><input type="radio" name="authority"> Full partnership vote</label>
+      <label class="opt"><input type="radio" name="authority"> Executive committee or board</label>
+      <label class="opt"><input type="radio" name="authority"> Not sure yet</label>
+    </div>
+  </div>
+
+  <!-- ECONOMIC BUYER -->
+  <div class="q">
+    <div class="q-label">When it comes to budget, where are you?</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="budget"> Budget approved and allocated</label>
+      <label class="opt"><input type="radio" name="budget"> Building a business case to get budget approved</label>
+      <label class="opt"><input type="radio" name="budget"> Budget not formally discussed yet</label>
+      <label class="opt"><input type="radio" name="budget"> Someone else owns that conversation</label>
+    </div>
+  </div>
+
+  <!-- TIMING: stage + urgency merged -->
+  <div class="q">
+    <div class="q-label">Where are you in the process?</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="stage" value="exploring"> Early — just starting to look, no urgency or deadline</label>
+      <label class="opt"><input type="radio" name="stage"> Actively shortlisting — contract renewal or system issue is creating pressure</label>
+      <label class="opt"><input type="radio" name="stage"> Actively shortlisting — growth, leadership change or budget cycle driving this</label>
+      <label class="opt"><input type="radio" name="stage"> Ready to decide — want to move within 90 days</label>
+      <label class="opt"><input type="radio" name="stage" value="upgrade-ready"> Ready to move — just need to see Enterprise</label>
+    </div>
+  </div>
+
+  <div id="decision-detail">
+    <div class="q">
+      <div class="q-label">Ideal go-live timing</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="timing"> Within 3 months</label>
+        <label class="opt"><input type="radio" name="timing"> 3–6 months</label>
+        <label class="opt"><input type="radio" name="timing"> 6–12 months</label>
+        <label class="opt"><input type="radio" name="timing"> 12+ months / flexible</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-label">Current contract end date <span class="q-hint">If applicable.</span></div>
+      <input class="short-input" style="max-width:260px;" placeholder="DD / MM / YYYY, rolling, or N/A">
+    </div>
+  </div>
+
+  <!-- DECISION PROCESS: next steps + veto merged -->
+  <div class="q">
+    <div class="q-label">After the demo, what needs to happen before the firm can move forward? <span class="q-hint">Tick everything — we'll use this to build your Mutual Action Plan.</span></div>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="next-steps"> Internal debrief with key stakeholders</label>
+      <label class="opt"><input type="checkbox" name="next-steps"> Formal proposal and pricing review</label>
+      <label class="opt"><input type="checkbox" name="next-steps"> RFP, tender or legal review</label>
+      <label class="opt"><input type="checkbox" name="next-steps"> IT or security sign-off</label>
+      <label class="opt"><input type="checkbox" name="next-steps"> Partnership vote or board approval</label>
+      <label class="opt"><input type="checkbox" name="next-steps"> Second demo with additional stakeholders</label>
+      <label class="opt"><input type="checkbox" name="next-steps"> Nothing formal — if it's right, we move quickly</label>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="nav-back" onclick="goTo(2)">← Back</button>
+    <button class="nav-next" onclick="goTo(4)">Next →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SECTION 4 — YOUR DEMO (P + demo)
+     IMPACTED: Problems priority, demo agenda
+════════════════════════════════════════ -->
+<div class="section" id="sec-4">
+  <div class="sec-label">
+    <span class="sec-num">4 of 4</span>
+    <span class="sec-progress">Almost done</span>
+  </div>
+  <h2 class="sec-title">Your demo</h2>
+  <p class="sec-desc">Last section — sets the demo agenda and gets the right people in the room.</p>
+
+  <!-- OUTCOME ANCHOR -->
+  <div class="q">
+    <div class="q-label">If LEAP fixed your top problem in the first 6 months, what would that look like? <span class="q-hint">Pick one — we'll build the demo around it.</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="outcome"> Month-end close drops from weeks to days</label>
+      <label class="opt"><input type="radio" name="outcome"> Partners have real-time WIP visibility — no more chasing finance</label>
+      <label class="opt"><input type="radio" name="outcome"> One system — eliminate the external accounting tool entirely</label>
+      <label class="opt"><input type="radio" name="outcome"> Trust accounting is handled without manual checks</label>
+      <label class="opt"><input type="radio" name="outcome"> Stop losing billable time — time capture is automatic</label>
+      <label class="opt"><input type="radio" name="outcome"> Document production drops from hours to minutes</label>
+    </div>
+  </div>
+
+  <!-- PRIORITIES -->
+  <div class="q">
+    <div class="q-label">Pick your top 3 priorities for the demo <span class="q-hint">This drives what we focus on.</span></div>
+    <div class="pri-grid" id="priority-grid">
+      <label class="pri-opt"><input type="checkbox"><span class="pri-icon">★</span>Integrated GL — one source of truth</label>
+      <label class="pri-opt"><input type="checkbox"><span class="pri-icon">★</span>Trust accounting & compliance</label>
+      <label class="pri-opt"><input type="checkbox"><span class="pri-icon">★</span>Billing workflow — run, approvals, split billing</label>
+      <label class="pri-opt"><input type="checkbox"><span class="pri-icon">★</span>Financial & management reporting</label>
+      <label class="pri-opt"><input type="checkbox"><span class="pri-icon">★</span>Document automation & precedents</label>
+      <label class="pri-opt"><input type="checkbox"><span class="pri-icon">★</span>Matter management & custom fields</label>
+      <label class="pri-opt"><input type="checkbox"><span class="pri-icon">★</span>AI features — drafting, time capture, reporting</label>
+      <label class="pri-opt"><input type="checkbox"><span class="pri-icon">★</span>Multi-office / multi-entity capability</label>
+      <label class="pri-opt"><input type="checkbox"><span class="pri-icon">★</span>Implementation & data migration</label>
+      <label class="pri-opt"><input type="checkbox"><span class="pri-icon">★</span>Integrations — InfoTrack, PEXA, Open Banking</label>
+    </div>
+    <div style="margin-top:8px; font-size:11.5px; color:var(--text-muted);" id="pri-count">0 of 3 selected</div>
+  </div>
+
+  <!-- ATTENDEES -->
+  <div class="q">
+    <div class="q-label">Who will attend? <span class="q-hint">We'll send calendar invites. If the person who signs off isn't listed — consider adding them.</span></div>
+    <div id="attendee-list">
+      <div style="display:grid; grid-template-columns:1fr 1fr 140px auto; gap:8px; margin-bottom:6px; padding-bottom:6px; border-bottom:1px solid var(--border);">
+        <span style="font-size:10.5px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">Name</span>
+        <span style="font-size:10.5px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">Email</span>
+        <span style="font-size:10.5px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">Role</span>
+        <span></span>
+      </div>
+      <div class="attendee-row">
+        <input class="short-input" placeholder="Full name">
+        <input class="short-input" type="email" placeholder="email@firm.com.au">
+        <input class="short-input" placeholder="e.g. CFO">
+        <button type="button" class="remove-btn" onclick="removeAttendee(this)">×</button>
+      </div>
+      <div class="attendee-row">
+        <input class="short-input" placeholder="Full name">
+        <input class="short-input" type="email" placeholder="email@firm.com.au">
+        <input class="short-input" placeholder="e.g. Practice Manager">
+        <button type="button" class="remove-btn" onclick="removeAttendee(this)">×</button>
+      </div>
+    </div>
+    <button type="button" class="add-row-btn" onclick="addAttendee()">+ Add another attendee</button>
+  </div>
+
+  <!-- ONE OPTIONAL OPEN TEXT -->
+  <div class="q">
+    <div class="q-label">Any specific questions you want answered? <span class="q-hint">Optional — the ones that would make or break the decision.</span></div>
+    <textarea class="med-input" id="ta-questions" style="min-height:72px;" placeholder="Optional — e.g. Can you handle split-partner billing? What's your SOC 2 status? How long does migration take for a firm our size?…"></textarea>
+  </div>
+
+  <button class="submit-btn" onclick="submitForm()">Submit — I'm ready for the demo ✓</button>
+</div>
+
+<!-- THANK YOU -->
+<div class="thankyou" id="thankyou">
+  <div class="ty-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+  </div>
+  <h2>You're all set.</h2>
+  <p>That's all we need. Your specialist reads every response before the session.</p>
+  <ul class="ty-list">
+    <li><span class="dot"></span>Demo structured around your top priority outcome — not a product tour</li>
+    <li><span class="dot"></span>We'll build a Mutual Action Plan based on your next steps</li>
+    <li><span class="dot"></span>Calendar invite and confirmation within one business day</li>
+  </ul>
+
+
+</div><!-- /page -->
+
+<!-- PDF Button -->
+<button class="pdf-fab" id="pdfBtn" onclick="savePDF()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+    <polyline points="7 10 12 15 17 10"></polyline>
+    <line x1="12" y1="15" x2="12" y2="3"></line>
+  </svg>
+  <span class="stack"><span>Save as PDF</span><span class="sub">Print dialog</span></span>
+</button>
+
+<script>
+  const TOTAL_SECTIONS = 4;
+  let current = 0;
+  let journey = null;
+
+  const journeyConfig = {
+    outbound:  { s1title: "Confirming what we covered",        s1desc: "We spoke on the phone — this confirms the details and fills any gaps.",                                         jb1: 'jb1-outbound', jb4pain: false, jb4ref: false, jb4upg: false },
+    inbound:   { s1title: "What brought you here",             s1desc: "You reached out — help us make the demo worth your time.",                                                      jb1: 'jb1-inbound',  jb4pain: false, jb4ref: false, jb4upg: false },
+    referral:  { s1title: "Before we show you anything",       s1desc: "We know moving isn't always welcome. Help us understand what matters to your firm before the demo.",            jb1: 'jb1-referral', jb4pain: false, jb4ref: false, jb4upg: false },
+    upgrade:   { s1title: "What's changed for your firm",      s1desc: "You know LEAP — this is about what's driving the move to Enterprise and who needs to be involved.",             jb1: 'jb1-upgrade',  jb4pain: false, jb4ref: false, jb4upg: false }
+  };
+
+  function applyJourney(j) {
+    journey = j;
+    const cfg = journeyConfig[j];
+
+    document.getElementById('s1-title').textContent = cfg.s1title;
+    document.getElementById('s1-desc').textContent  = cfg.s1desc;
+
+    ['jb1-outbound','jb1-inbound','jb1-referral','jb1-upgrade'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = (id === cfg.jb1) ? 'block' : 'none';
+    });
+
+    // Upgrade: relabel section 2 desc
+    const s2desc = document.querySelector('#sec-2 .sec-desc');
+    if (s2desc) s2desc.textContent = (j === 'upgrade')
+      ? "Just the parts we don't already know — we can see your current LEAP setup on our end."
+      : 'Helps us quantify the ROI story — and pitch the demo at the right scale.';
+  }
+
+  // Auto-apply when journey radio changes
+  document.querySelectorAll('input[name="journey"]').forEach(el => {
+    el.addEventListener('change', () => {
+      applyJourney(el.value);
+      el.closest('.opt')?.classList.add('checked');
+      document.querySelectorAll('input[name="journey"]').forEach(i => {
+        if (i !== el) i.closest('.opt')?.classList.remove('checked');
+      });
+    });
+  });
+
+  function goTo(n) {
+    document.getElementById('sec-' + current)?.classList.remove('active');
+    current = n;
+    document.getElementById('sec-' + n)?.classList.add('active');
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateProgress() {
+    const pct = Math.min(((current - 1) / TOTAL_SECTIONS) * 100, 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  function submitForm() {
+    for (let i = 1; i <= TOTAL_SECTIONS; i++) {
+      document.getElementById('sec-' + i)?.classList.remove('active');
+    }
+    document.getElementById('thankyou').classList.add('show');
+    document.getElementById('progressFill').style.width = '100%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Hide all journey blocks on load — applyJourney() reveals the right ones
+  ['jb1-outbound','jb1-inbound','jb1-referral','jb1-upgrade',
+   'jb4-pain','jb4-referral','jb4-upgrade'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+
+  // ── Pill styling ──
+  document.querySelectorAll('.opt').forEach(el => {
+    const input = el.querySelector('input');
+    if (!input) return;
+    const update = () => el.classList.toggle('checked', input.checked);
+    input.addEventListener('change', update);
+    if (input.type === 'radio') {
+      input.addEventListener('change', () => {
+        document.querySelectorAll(`input[name="${input.name}"]`).forEach(i => {
+          i.closest('.opt')?.classList.toggle('checked', i.checked);
+        });
+      });
+    }
+    update();
+  });
+
+  // ── Priority grid — cap at 3 ──
+  document.querySelectorAll('#priority-grid .pri-opt').forEach(el => {
+    const cb = el.querySelector('input');
+    cb.addEventListener('change', () => {
+      const checked = document.querySelectorAll('#priority-grid input:checked');
+      if (checked.length > 3) { cb.checked = false; return; }
+      el.classList.toggle('checked', cb.checked);
+      document.getElementById('pri-count').textContent = checked.length + ' of 3 selected';
+    });
+  });
+
+  // ── PMS Other reveal ──
+  document.getElementById('pms-other')?.addEventListener('change', function() {
+    document.getElementById('pms-other-box').classList.toggle('show', this.checked);
+  });
+  document.querySelectorAll('input[name="pms"]').forEach(el => {
+    if (el.id !== 'pms-other') el.addEventListener('change', () => {
+      document.getElementById('pms-other-box').classList.remove('show');
+    });
+  });
+
+  // ── Stage: hide timing if exploring ──
+  document.querySelectorAll('input[name="stage"]').forEach(el => {
+    el.addEventListener('change', () => {
+      const hide = el.value === 'exploring' && el.checked;
+      document.getElementById('decision-detail').style.display = hide ? 'none' : 'block';
+    });
+  });
+
+  // ── Attendees ──
+  function removeAttendee(btn) {
+    const rows = document.querySelectorAll('#attendee-list .attendee-row');
+    if (rows.length > 1) btn.closest('.attendee-row').remove();
+  }
+  function addAttendee() {
+    const row = document.createElement('div');
+    row.className = 'attendee-row';
+    row.innerHTML = `<input class="short-input" placeholder="Full name"><input class="short-input" type="email" placeholder="email@firm.com.au"><input class="short-input" placeholder="e.g. Partner"><button type="button" class="remove-btn" onclick="removeAttendee(this)">×</button>`;
+    document.getElementById('attendee-list').appendChild(row);
+  }
+
+  // ── PDF / Print ──
+  function savePDF() {
+    const swaps = [];
+    document.querySelectorAll('textarea').forEach(ta => {
+      const div = document.createElement('div');
+      const val = ta.value.trim();
+      div.className = 'print-ta' + (val ? '' : ' empty');
+      div.textContent = val || ta.getAttribute('placeholder') || '—';
+      ta.parentNode.insertBefore(div, ta);
+      swaps.push({ ta, div });
+    });
+    setTimeout(() => {
+      window.print();
+      swaps.forEach(({ ta, div }) => div.remove());
+    }, 100);
+  }
+
+  // ── Pre-fill: field ID → survey element mapping ──
+  const PREFILL_MAP = {
+    firm_name:    (v) => { const el = document.querySelector('.firm-card input'); if (el) el.value = v; },
+    headcount:    (v) => selectRadioByLabel('size', v),
+    sc_partners:  (v) => { const el = document.getElementById('sc-partners'); if(el){el.value=v; el.dispatchEvent(new Event('input'));} },
+    sc_fee:       (v) => { const el = document.getElementById('sc-fee');      if(el){el.value=v; el.dispatchEvent(new Event('input'));} },
+    sc_para:      (v) => { const el = document.getElementById('sc-para');     if(el){el.value=v; el.dispatchEvent(new Event('input'));} },
+    sc_support:   (v) => { const el = document.getElementById('sc-support');  if(el){el.value=v; el.dispatchEvent(new Event('input'));} },
+    offices:      (v) => { const el = document.querySelector('#sec-2 input[placeholder*="offices"]'); if(el) el.value=v; },
+    pms:          (v) => selectRadioByLabel('pms', v),
+    pms_age:      (v) => selectRadioByLabel('pms-age', v),
+    hosting:      (v) => selectRadioByLabel('hosting', v),
+    gl:           (v) => selectRadioByLabel('gl', v),
+    trust:        (v) => selectRadioByLabel('trust', v),
+    stage:        (v) => selectRadioByLabel('stage', v),
+    timing:       (v) => selectRadioByLabel('timing', v),
+    competitors:  (v) => { const el = document.querySelector('#sec-4 input[placeholder*="evaluated"]') || document.querySelector('#sec-4 input[placeholder*="PracticeEvolve"]'); if(el) el.value=v; },
+    stakeholders: (v) => { const el = document.getElementById('ta-decision'); if(el) el.value=v; },
+    concerns:     (v) => { if(Array.isArray(v)) v.forEach(opt => checkByLabel(opt)); },
+    priorities:   (v) => { if(Array.isArray(v)) v.slice(0,3).forEach(opt => checkPriority(opt)); },
+    success_12m:  (v) => { const el = document.getElementById('ta-success'); if(el) el.value=v; },
+    attendees:    (v) => { const row = document.querySelector('#attendee-list .attendee-row input'); if(row) row.value=v; },
+  };
+
+  function selectRadioByLabel(name, value) {
+    if (!value) return;
+    document.querySelectorAll(`input[name="${name}"]`).forEach(el => {
+      const label = el.closest('label');
+      if (label && label.textContent.trim().toLowerCase().includes(value.toLowerCase())) {
+        el.checked = true;
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  }
+
+  function checkByLabel(value) {
+    document.querySelectorAll('#sec-4 input[type="checkbox"]').forEach(el => {
+      const label = el.closest('label');
+      if (label && label.textContent.trim().toLowerCase().includes(value.toLowerCase())) {
+        el.checked = true;
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  }
+
+  function checkPriority(value) {
+    document.querySelectorAll('#priority-grid .pri-opt').forEach(el => {
+      if (el.textContent.trim().toLowerCase().includes(value.toLowerCase())) {
+        const cb = el.querySelector('input');
+        if (cb && document.querySelectorAll('#priority-grid input:checked').length < 3) {
+          cb.checked = true;
+          cb.dispatchEvent(new Event('change'));
+        }
+      }
+    });
+  }
+
+  function markPrefilled(el, confidence) {
+    if (!el) return;
+    const container = el.closest('.q') || el.parentElement;
+    if (!container) return;
+    const color = confidence === 'c' ? '#3FAF2A' : confidence === 'i' ? '#F69139' : '#AAB0B8';
+    const label = confidence === 'c' ? 'Pre-filled · confirmed' : confidence === 'i' ? 'Pre-filled · inferred' : '';
+    if (label) {
+      const badge = document.createElement('span');
+      badge.style.cssText = `font-size:10.5px;font-weight:700;color:${color};margin-left:8px;letter-spacing:0.04em;`;
+      badge.textContent = label;
+      const qLabel = container.querySelector('.q-label');
+      if (qLabel && !qLabel.querySelector('.prefill-badge')) {
+        badge.className = 'prefill-badge';
+        qLabel.appendChild(badge);
+      }
+    }
+  }
+
+  // ── Init: read URL params — decide rep setup vs prospect survey ──
+  (function init() {
+    const params = new URLSearchParams(window.location.search);
+    const j = params.get('j');
+    const dataParam = params.get('data');
+    const date = params.get('date');
+
+    if (j && journeyConfig[j]) {
+      // ── PROSPECT MODE ──
+      document.getElementById('rep-setup').style.display = 'none';
+      document.getElementById('prog-wrap').style.display = 'block';
+      applyJourney(j);
+
+      if (date) {
+        const dateInput = document.querySelector('.firm-card input[placeholder*="Demo"]');
+        if (dateInput) dateInput.value = decodeURIComponent(date);
+      }
+
+      // ── APPLY PRE-FILL DATA ──
+      if (dataParam) {
+        try {
+          const json = decodeURIComponent(escape(atob(dataParam)));
+          const data = JSON.parse(json);
+
+          // Show pre-fill banner
+          document.getElementById('prefill-banner').style.display = 'block';
+
+          // Apply each field
+          Object.entries(data).forEach(([fieldId, fieldData]) => {
+            const handler = PREFILL_MAP[fieldId];
+            if (handler && fieldData.v !== null && fieldData.v !== undefined) {
+              try {
+                handler(fieldData.v);
+              } catch(e) { /* silent — field may not exist in current survey version */ }
+            }
+          });
+
+          // Mark pre-filled fields with confidence badges
+          // Do this after a tick so the DOM has settled
+          setTimeout(() => {
+            Object.entries(data).forEach(([fieldId, fieldData]) => {
+              if (fieldData.c === 'c' || fieldData.c === 'i') {
+                // Find the relevant input element and mark its parent q
+                const nameMap = {
+                  headcount: 'size', pms: 'pms', pms_age: 'pms-age',
+                  hosting: 'hosting', gl: 'gl', trust: 'trust',
+                  stage: 'stage', timing: 'timing'
+                };
+                if (nameMap[fieldId]) {
+                  const el = document.querySelector(`input[name="${nameMap[fieldId]}"]:checked`);
+                  markPrefilled(el, fieldData.c);
+                }
+              }
+            });
+          }, 100);
+
+        } catch(e) {
+          console.warn('Pre-fill data could not be parsed:', e);
+        }
+      }
+
+      current = 1;
+      document.getElementById('sec-1')?.classList.add('active');
+      updateProgress();
+
+    } else {
+      // ── REP SETUP MODE ──
+      document.getElementById('rep-setup').style.display = 'block';
+      document.getElementById('prog-wrap').style.display = 'none';
+      document.querySelector('.hero').style.display = 'none';
+      document.querySelector('.firm-card').style.display = 'none';
+      document.getElementById('prefill-banner').style.display = 'none';
+      document.getElementById('pdfBtn').style.display = 'none';
+
+      document.querySelectorAll('input[name="setup-journey"]').forEach(el => {
+        el.addEventListener('change', () => {
+          document.querySelectorAll('.setup-opt').forEach(o => {
+            o.style.borderColor = 'var(--border)';
+            o.style.background = 'var(--card)';
+          });
+          el.closest('.setup-opt').style.borderColor = 'var(--orange)';
+          el.closest('.setup-opt').style.background = '#FFF3E8';
+          updateSetupURL();
+        });
+      });
+
+      ['setup-firm','setup-date'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', updateSetupURL);
+      });
+    }
+  })();
+
+  function updateSetupURL() {
+    const j    = document.querySelector('input[name="setup-journey"]:checked')?.value;
+    const firm = document.getElementById('setup-firm')?.value.trim();
+    const date = document.getElementById('setup-date')?.value.trim();
+    if (!j) return;
+    const base = window.location.href.split('?')[0];
+    let url = base + '?j=' + j;
+    if (firm) url += '&firm=' + encodeURIComponent(firm);
+    if (date) url += '&date=' + encodeURIComponent(date);
+    document.getElementById('setup-url').value = url;
+  }
+
+  function copySetupURL() {
+    const url = document.getElementById('setup-url').value;
+    if (!url) return;
+    navigator.clipboard.writeText(url).then(() => {
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied ✓';
+      btn.style.background = '#3FAF2A';
+      setTimeout(() => { btn.textContent = 'Copy link'; btn.style.background = 'var(--orange)'; }, 2000);
+    });
+  }
+
+  function previewSurvey() {
+    const url = document.getElementById('setup-url').value;
+    if (!url) { alert('Please select a journey type first.'); return; }
+    window.open(url, '_blank');
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
